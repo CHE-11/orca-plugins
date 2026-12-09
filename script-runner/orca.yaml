@@ -1,0 +1,13 @@
+scripts:
+  Setup: |
+    pnpm install
+    pnpm types
+  Test:
+    command: pnpm test
+    color: "#22C55E"
+  Check:
+    command: |
+      pnpm lint
+      pnpm typecheck
+      pnpm check
+    color: "#3B82F6"

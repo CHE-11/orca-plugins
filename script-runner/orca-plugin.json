@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 2,
+  "id": "script-runner",
+  "name": "Scripts",
+  "version": "1.2.0",
+  "description": "Adapted from Elias Júnior's orca-script-runner for Windows PowerShell; run workspace scripts from the sidebar.",
+  "author": {
+    "name": "Elias Júnior"
+  },
+  "repository": "https://github.com/eliasjnior/orca-script-runner",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "The Scripts panel in Orca's right sidebar, with a Run button for the setup, test and check scripts."
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-1.png",
+      "alt": "The Scripts panel listing a worktree's orca.yaml scripts, each with a Run button.",
+      "caption": "Every script under scripts: in orca.yaml, one Run away."
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "scripts",
+        "title": "Scripts",
+        "icon": "play",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "terminal:send"
+    }
+  ]
+}
